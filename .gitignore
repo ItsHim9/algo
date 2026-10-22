@@ -1,0 +1,15 @@
+venv/
+venv.broken/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.key
+*.pem
+
+# Downloaded market data and generated benchmark outputs
+crypto_squeeze/data/*.csv
+crypto_squeeze/data/benchmark_4h_report.txt
+
+# Local backups
+*.bak
