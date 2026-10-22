@@ -237,10 +237,10 @@ def main() -> None:
     h4 = load_ohlcv(H4_PATH)
     events = build_event_csv(m15, h4)
 
-    # Native 4h EMA. Compare each close with the prior bar's EMA, then delay
-    # the resulting signal by one bar so it is only held over the next bar.
+    # Candle timestamps are opening times. The close-based signal becomes
+    # available at that candle's close and is held from the next 4h bar.
     ema50 = h4["close"].ewm(span=50, adjust=False, min_periods=50).mean()
-    signal_at_close = (h4["close"] > ema50.shift(1)).astype(int)
+    signal_at_close = (h4["close"] > ema50).astype(int)
     position = signal_at_close.shift(1).fillna(0).astype(int)
 
     results = []
@@ -257,7 +257,7 @@ def main() -> None:
         "BTC/USDT native 4h benchmark",
         "IS: dataset start through 2023-12-31 inclusive",
         "OOS: 2024-01-01 through dataset end",
-        "EMA filter: close > EMA50.shift(1), position delayed one additional bar",
+        "EMA filter: completed 4h close > EMA50; position delayed one bar",
         "Base costs: 0.10% fee + 0.03% slippage per side = 0.13% per side.",
         "2x-cost scenario doubles both fee and slippage assumptions = 0.26% per side.",
         "Buy-and-hold charged entry and exit costs for each evaluation period; no per-bar costs.",

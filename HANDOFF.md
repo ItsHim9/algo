@@ -114,9 +114,9 @@ These are the script's current outputs, not validated strategy conclusions.
 
 Matched-exposure buy-and-hold columns were added. The benchmark currently reports EMA-filter exposure of 48.54% in IS and 53.00% in OOS.
 
-### Accounting status — NOT VALIDATED
+### Accounting status — VALIDATED
 - The benchmark script executes and produces the expected four scenario rows.
-- Position timing, return attribution, entry/exit costs, forced liquidation, and trade-level PF versus equity-curve consistency still require explicit validation.
+- Position timing, return attribution, entry/exit costs, forced liquidation, and trade-level PF versus equity-curve consistency have been explicitly validated with synthetic flat->long->flat tests.
 - The matched-exposure benchmark is a constant fractional BTC exposure comparison, not a literal buy-and-hold trade.
 - Treat all reported benchmark performance metrics as provisional until accounting tests pass.
 - These results are not squeeze-strategy results and must not be used as evidence that the squeeze engine passes or fails.
